@@ -311,6 +311,7 @@ paths:
                     customErrorScreen: false
                     geoRestriction: false
                     geoLocationOverride: false
+                    euPortability: false
                   defaults:
                     player: bitmovin
                     auth: cloudpay
@@ -338,6 +339,7 @@ paths:
                     customErrorScreen: true
                     geoRestriction: false
                     geoLocationOverride: false
+                    euPortability: false
                   defaults:
                     player: bitmovin
                     platform: kaltura
@@ -376,6 +378,7 @@ paths:
                     customErrorScreen: false
                     geoRestriction: false
                     geoLocationOverride: false
+                    euPortability: false
                   defaults:
                     player: bitmovin
                     auth: cloudpay
@@ -415,6 +418,7 @@ paths:
                     customErrorScreen: true
                     geoRestriction: false
                     geoLocationOverride: false
+                    euPortability: false
                   defaults:
                     player: bitmovin
                     auth: jwks
@@ -454,6 +458,7 @@ paths:
                     customErrorScreen: false
                     geoRestriction: false
                     geoLocationOverride: false
+                    euPortability: false
                   defaults:
                     player: bitmovin
                     auth: cloudpay
@@ -867,6 +872,9 @@ paths:
                       geoLocationOverride:
                         type: boolean
                         example: false
+                      euPortability:
+                        type: boolean
+                        example: false
                   defaults:
                     type: object
                     properties:
@@ -1273,6 +1281,9 @@ components:
                 geoLocationOverride:
                   type: boolean
                   example: false
+                euPortability:
+                  type: boolean
+                  example: false
             defaults:
               type: object
               minProperties: 3
@@ -1366,6 +1377,9 @@ components:
                   type: boolean
                   example: false
                 geoLocationOverride:
+                  type: boolean
+                  example: false
+                euPortability:
                   type: boolean
                   example: false
             defaults:
