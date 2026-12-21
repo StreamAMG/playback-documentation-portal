@@ -460,11 +460,6 @@ paths:
                     status: 400
                     message: id must be a UUID
                     error: Bad Request
-                Platform Is Required:
-                  value:
-                    status: 400
-                    message: platform must be a non-empty object
-                    error: Bad Request
                 MUX and Analytics Conflict:
                   value:
                     status: 400
@@ -1097,16 +1092,6 @@ components:
         oneOf:
           - $ref: "#/components/schemas/GlobalAdvert"
 
-    Platform:
-      type: object
-      minProperties: 2
-      additionalProperties:
-        type: object
-      example:
-        kaltura:
-          partnerId: "1234567"
-          partnerAdminSecret: "admin secret value"
-
     JWKSConfig:
       type: object
       properties:
@@ -1191,9 +1176,6 @@ components:
               items:
                 type: string
               example: ["some-host1.com", "some-host2.com"]
-            entitlementsUrl:
-              type: string
-              minLength: 1
             entitlements:
               type: object
               properties:
@@ -1209,8 +1191,6 @@ components:
                   items:
                     type: string
                   example: ["roles", "scope", "permissions", "entitlements"]  
-            platform:
-              $ref: "#/components/schemas/Platform"
             deliveryConfiguration:
               $ref: "#/components/schemas/DeliveryConfiguration"
             player:
@@ -1243,9 +1223,6 @@ components:
                   enum:
                     - jwtsso
                     - jwks
-                platform:
-                  type: string
-                  example: kaltura
                 entitlements:
                   type: string
                   example: fusion
@@ -1279,9 +1256,6 @@ components:
               items:
                 type: string
               example: ["some-host1.com", "some-host2.com"]
-            entitlementsUrl:
-              type: string
-              minLength: 1
             entitlements:
               type: object
               properties:
@@ -1297,18 +1271,6 @@ components:
                   items:
                     type: string
                   example: ["roles","scope","permissions","entitlements"]
-            platform:
-              type: object
-              minProperties: 2
-              additionalProperties:
-                type: object
-              example:
-                kaltura:
-                  partnerId: "1234567"
-                  partnerAdminSecret: "admin secret value"
-              required:
-                - partnerId
-                - partnerAdminSecret
             deliveryConfiguration:
               $ref: "#/components/schemas/DeliveryConfiguration"
             player:
@@ -1341,9 +1303,6 @@ components:
                   enum:
                     - jwtsso
                     - jwks
-                platform:
-                  type: string
-                  example: kaltura
                 entitlements:
                   type: string
                   example: fusion
