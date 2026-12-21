@@ -12,7 +12,7 @@ info:
   description: |-
     ## Fusion and JWKS only
 
-    **`PUT /v1/entry/{entryId}/resume` is only supported for Playback client configurations that use Fusion or JWKS authentication.** CloudPay-only configurations receive **403 Forbidden** (*Resume writes are only supported for Fusion and JWKS configurations*). CloudPay resume continues via the legacy mechanism (not this endpoint).
+    **`PUT /v1/entry/{entryId}/resume` is supported for Playback client configurations that use Fusion, Fusion with JWT enrichment, or JWKS authentication.** A configuration that is not Fusion or JWKS receives **403 Forbidden** (*Resume writes are only supported for Fusion and JWKS configurations*).
 
     This reference covers the **resume write** endpoint for those Fusion/JWKS deployments when **HTTP resume** is enabled by StreamAMG.
 
@@ -32,7 +32,7 @@ paths:
     put:
       summary: Update resume position for an entry (Fusion / JWKS only)
       description: |-
-        **Fusion and JWKS only.** Returns **403** if the Playback client configuration is not Fusion or JWKS (e.g. CloudPay-only).
+        **Fusion and JWKS.** Returns **403** if the Playback client configuration is not Fusion or JWKS.
 
         Persists the viewer’s last playback position for the given entry so a later **`GET /entry/{id}`** can return **`playFrom`**.
 
@@ -136,13 +136,13 @@ paths:
                     message: Auth token format is invalid - Bearer <token>
                     reason: TOKEN_ERROR
         '403':
-          description: Forbidden — resume HTTP writes not enabled for this auth model (e.g. CloudPay-only)
+          description: Forbidden — resume HTTP writes are only supported for Fusion and JWKS configurations
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/PlaybackErrorResponse'
               examples:
-                cloudpay_only:
+                unsupported_auth:
                   value:
                     status: 403
                     message: Resume writes are only supported for Fusion and JWKS configurations

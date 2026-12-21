@@ -275,6 +275,8 @@ paths:
       description: |-
         Create a playback configuration for a client.
 
+        Supported auth models are Fusion (`defaults.auth` `jwtsso` and `defaults.entitlements` `fusion`), JWKS (`auth.jwks` and `defaults.auth` `jwks`), and Fusion with JWT enrichment (Fusion plus `entitlements.jwtClaims`).
+
         Note: You cannot have both MUX and Analytics set at the same time set in the player configuration.
       security:
         - bearerAuth: []
@@ -285,50 +287,14 @@ paths:
             schema:
               $ref: "#/components/schemas/PlaybackConfigData"
             examples:
-              cloudpay-example:
-                summary: Example with cloudpay auth
-                value:
-                  description: "Test config with auth"
-                  tags: ["tag1", "tag2"]
-                  auth:
-                    cloudpay:
-                      site: "some-site"
-                  domains: ["domain1.com", "domain2.com"]
-                  entitlementsUrl: "https://name-cm.streamamg.com/api/v1/entryentitlements/{entryid}"
-                  entitlements:
-                    defaultEntryEntitlement: ["*"]
-                    jwtClaims: ["roles", "scope", "permissions", "entitlements"]
-                  platform:
-                    kaltura:
-                      partnerId: "1234567"
-                      partnerAdminSecret: "partnerAdminSecret"
-                  deliveryConfiguration: {}
-                  player:
-                    bitmovin:
-                      license: "12345678-1111-1111-1111-123456789012"
-                  globalAdverts: []
-                  featureFlags:
-                    customErrorScreen: false
-                    geoRestriction: false
-                    geoLocationOverride: false
-                  defaults:
-                    player: bitmovin
-                    auth: cloudpay
-                    platform: kaltura
-                  tenantId: "38a3a285-baab-4173-be9f-8f4aa4d31a5d"
               fusion-example:
-                summary: Example without auth using Fusion
+                summary: Example using Fusion
                 value:
-                  description: "Test config without cloudpay auth"
+                  description: "Test config using Fusion"
                   tags: ["tag3"]
                   domains: ["domain1.com", "domain2.com"]
                   entitlements:
                     defaultEntryEntitlement: ["*"]
-                    jwtClaims: ["roles", "scope", "permissions", "entitlements"]
-                  platform:
-                    kaltura:
-                      partnerId: "1234567"
-                      partnerAdminSecret: "partnerAdminSecret"
                   deliveryConfiguration: {}
                   player:
                     bitmovin:
@@ -340,7 +306,30 @@ paths:
                     geoLocationOverride: false
                   defaults:
                     player: bitmovin
-                    platform: kaltura
+                    auth: jwtsso
+                    entitlements: fusion
+                  tenantId: "48b3a285-baab-4173-be9f-8f4aa4d31a5d"
+              fusion-jwt-enrichment-example:
+                summary: Example using Fusion with JWT enrichment
+                value:
+                  description: "Test config using Fusion with JWT enrichment"
+                  tags: ["tag3"]
+                  domains: ["domain1.com", "domain2.com"]
+                  entitlements:
+                    defaultEntryEntitlement: ["*"]
+                    jwtClaims: ["roles", "scope", "permissions", "entitlements"]
+                  deliveryConfiguration: {}
+                  player:
+                    bitmovin:
+                      license: "87654321-2222-2222-2222-210987654321"
+                  globalAdverts: []
+                  featureFlags:
+                    customErrorScreen: true
+                    geoRestriction: false
+                    geoLocationOverride: false
+                  defaults:
+                    player: bitmovin
+                    auth: jwtsso
                     entitlements: fusion
                   tenantId: "48b3a285-baab-4173-be9f-8f4aa4d31a5d"
               advert-setup-example:
@@ -348,18 +337,9 @@ paths:
                 value:
                   description: "Test config with adverts"
                   tags: ["adverts"]
-                  auth:
-                    cloudpay:
-                      site: "some-site"
                   domains: ["domain1.com", "domain2.com"]
-                  entitlementsUrl: "https://name-cm.streamamg.com/api/v1/entryentitlements/{entryid}"
                   entitlements:
                     defaultEntryEntitlement: ["*"]
-                    jwtClaims: ["roles", "scope", "permissions", "entitlements"]
-                  platform:
-                    kaltura:
-                      partnerId: "1234567"
-                      partnerAdminSecret: "partnerAdminSecret"
                   deliveryConfiguration: {}
                   player:
                     bitmovin:
@@ -378,26 +358,17 @@ paths:
                     geoLocationOverride: false
                   defaults:
                     player: bitmovin
-                    auth: cloudpay
-                    platform: kaltura
+                    auth: jwtsso
+                    entitlements: fusion
                   tenantId: "38a3a285-baab-4173-be9f-8f4aa4d31a5d"
               tokinizer-example:
                 summary: Example with deliveryConfiguration
                 value:
                   description: "Test config with deliveryConfiguration"
                   tags: ["delivery"]
-                  auth:
-                    cloudpay:
-                      site: "site-name"
                   domains: ["domain1.com", "domain2.com"]
-                  entitlementsUrl: "https://name-cm.streamamg.com/api/v1/entryentitlements/{entryid}"
                   entitlements:
                     defaultEntryEntitlement: ["*"]
-                    jwtClaims: ["roles", "scope", "permissions", "entitlements"]
-                  platform:
-                    kaltura:
-                      partnerId: "1234567"
-                      partnerAdminSecret: "partnerAdminSecret"
                   deliveryConfiguration:
                     tokenizer:
                       "streamamg-vbtv-vod.akamaized.net":
@@ -417,8 +388,8 @@ paths:
                     geoLocationOverride: false
                   defaults:
                     player: bitmovin
-                    auth: jwks
-                    platform: kaltura
+                    auth: jwtsso
+                    entitlements: fusion
                   tenantId: "38a3a285-baab-4173-be9f-8f4aa4d31a5d"
               jwks-auth-example:
                 summary: Example with jwks auth
@@ -437,14 +408,8 @@ paths:
                       }
                     }
                   domains: ["domain1.com", "domain2.com"]
-                  entitlementsUrl: "https://name-cm.streamamg.com/api/v1/entryentitlements/{entryid}"
                   entitlements:
                     defaultEntryEntitlement: ["*"]
-                    jwtClaims: ["roles", "scope", "permissions", "entitlements"]
-                  platform:
-                    kaltura:
-                      partnerId: "1234567"
-                      partnerAdminSecret: "partnerAdminSecret"
                   deliveryConfiguration: {}
                   player:
                     bitmovin:
@@ -456,8 +421,7 @@ paths:
                     geoLocationOverride: false
                   defaults:
                     player: bitmovin
-                    auth: cloudpay
-                    platform: kaltura
+                    auth: jwks
                   tenantId: "38a3a285-baab-4173-be9f-8f4aa4d31a5d"
 
       responses:
@@ -1196,13 +1160,6 @@ components:
     Auth:
       type: object
       properties:
-        cloudpay:
-          type: object
-          minProperties: 1
-          additionalProperties:
-            type: string
-          example:
-            site: "some-site"
         jwks:
           type: object
           minProperties: 1
@@ -1282,7 +1239,10 @@ components:
                   example: bitmovin
                 auth:
                   type: string
-                  example: cloudpay
+                  example: jwtsso
+                  enum:
+                    - jwtsso
+                    - jwks
                 platform:
                   type: string
                   example: kaltura
@@ -1377,7 +1337,10 @@ components:
                   example: bitmovin
                 auth:
                   type: string
-                  example: cloudpay
+                  example: jwtsso
+                  enum:
+                    - jwtsso
+                    - jwks
                 platform:
                   type: string
                   example: kaltura

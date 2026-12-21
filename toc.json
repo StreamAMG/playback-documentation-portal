@@ -131,7 +131,7 @@
     },
     {
       "type": "item",
-      "title": "External Entitlements JWT (Enrichment with Cloudpay OR Fusion)",
+      "title": "External Entitlements JWT (Fusion with JWT Enrichment)",
       "uri": "docs/External-Entitlements-JWT-Enrichment.md"
     },
     {

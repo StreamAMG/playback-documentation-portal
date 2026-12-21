@@ -28,7 +28,7 @@ Playback classifies content by access level. Your app must send the right header
 | **Freemium** (logged in) | Required | Required |
 | **Premium** (subscribed / entitled) | Required | Required |
 
-Entitlements are enforced using the auth model configured for your site (**Fusion**, **CloudPay**, **JWKS**, or external JWT enrichment). See [Getting Started](./Getting-Started.md) and the [Playback API](../reference/Playback-API.yaml) reference.
+Entitlements are enforced using the auth model configured for your site: **Fusion**, **JWKS**, or **Fusion with JWT enrichment**. See [Getting Started](./Getting-Started.md) and the [Playback API](../reference/Playback-API.yaml) reference.
 
 ---
 
