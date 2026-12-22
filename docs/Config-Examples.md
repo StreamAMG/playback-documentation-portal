@@ -9,82 +9,34 @@ The playback service and features available to clients are configured via the [P
 Client onboarding is managed through client configuration which is managed in the AWS DynamoDB table 'playback-api-production-clients-configs' and holds
 information for a client specific for playback such as:
 
-Here are some working examples of current LIVE Playback Configurations. Note that Playback is moduler so you can add many additonal apotional settings to the mandatory setup.
+Here are some working examples of current LIVE Playback Configurations. Note that Playback is modular so you can add many additional optional settings to the mandatory setup.
+
+Supported auth models:
+
+- Fusion
+- JWKS
+- Fusion with JWT enrichment
 
 Examples:
-- Cloudpay Playback - Mandatory
 - Fusion - Mandatory
 - JWKS Playback Auth - Mandatory
+- Fusion with JWT enrichment
 
 Additions:
-- Cloudpay Playback - Tokenized
-- Cloudpay Playback - Bitmovin Analytics
-- Cloudpay Playback - Adaptive
-- Cloudpay Playback - Ads
+- Playback - Tokenized
+- Playback - Bitmovin Analytics
+- Playback - Adaptive
+- Playback - Ads
 
 Feature Flags:
 
 - GeoRestriction
 
 
-## Cloudpay Playback - Mandatory
-
-```json
-{
-    "description": "Cloudpay Mandatory",
-    "tenantId": "{Unique-CloudMatrix}",
-    "tags": [
-        "A Tag"
-    ],
-    "auth": {
-        "cloudpay": {
-            "site": "{siteName}-payments.streamamg.com"
-        }
-    },
-    "domains": [
-        "https://playback-sdk-demo.dev.streamamg.com",
-        "https://playback-sdk-demo.qa.streamamg.com",
-        "https://playback-sdk-demo.staging.streamamg.com",
-        "https://playback-sdk-demo.streamamg.com"
-    ],
-    "entitlementsUrl": "https://{CloudMatrixURL}/api/v1/entryentitlements/{entryid}",
-    "platform": {
-        "kaltura": {
-            "partnerId": "123456",
-            "partnerAdminSecret": "123456789123456789123"
-        }
-    },
-    "player": {
-        "bitmovin": {
-            "license": "11111111-2222-3333-4444-555555555555",
-            "integrations": {
-                "mux": {
-                    "player_name": "bitmovin-{name}",
-                    "env_key": "1235aavjadwdw11111d1n"
-                },
-                "resume": {
-                    "enabled": true,
-                    "jwtSecretKey": "{random UUID}"
-                }
-            }
-        }
-    },
-    "defaults": {
-        "auth": "cloudpay",
-        "player": "bitmovin",
-        "platform": "kaltura"
-    },
-    "entitlements": {
-        "defaultEntryEntitlement": [
-            "{CloudMatrix-Configuration}"
-        ]
-    },
-}
-```
 ## Fusion Playback - Mandatory
 ```json
 {
-    "description": "Cloudpay Mandatory",
+    "description": "Fusion Mandatory",
     "tenantId": "{Unique-CloudMatrix}",
     "tags": [
         "A Tag"
@@ -115,9 +67,8 @@ Feature Flags:
         "defaultEntryEntitlement": [
             "{CloudMatrix-Configuration}"
         ]
-    },
+    }
 }
-
 ```
 ## JWKS Playback Auth - Mandatory
 
@@ -146,13 +97,6 @@ Feature Flags:
         "https://playback-sdk-demo.staging.streamamg.com",
         "https://playback-sdk-demo.streamamg.com"
     ],
-    "entitlementsUrl": "https://{CloudMatrixURL}/api/v1/entryentitlements/{entryid}",
-    "platform": {
-        "kaltura": {
-            "partnerId": "123456",
-            "partnerAdminSecret": "123456789123456789123"
-        }
-    },
     "player": {
         "bitmovin": {
             "license": "11111111-2222-3333-4444-555555555555",
@@ -170,44 +114,31 @@ Feature Flags:
     },
     "defaults": {
         "auth": "jwks",
-        "player": "bitmovin",
-        "platform": "kaltura"
+        "player": "bitmovin"
     },
     "entitlements": {
         "defaultEntryEntitlement": [
             "{CloudMatrix-Configuration}"
         ]
-    },
+    }
 }
 ```
 
-## JWT Extention Playback Auth
+## Fusion with JWT enrichment
 
 ```json
 {
-    "description": "JWKS Mandatory",
+    "description": "Fusion JWT Enrichment",
     "tenantId": "{Unique-CloudMatrix}",
     "tags": [
         "A Tag"
     ],
-    "auth": {
-        "cloudpay": {
-            "site": "{siteName}-payments.streamamg.com"
-        }
-    },
     "domains": [
         "https://playback-sdk-demo.dev.streamamg.com",
         "https://playback-sdk-demo.qa.streamamg.com",
         "https://playback-sdk-demo.staging.streamamg.com",
         "https://playback-sdk-demo.streamamg.com"
     ],
-    "entitlementsUrl": "https://{CloudMatrixURL}/api/v1/entryentitlements/{entryid}",
-    "platform": {
-        "kaltura": {
-            "partnerId": "123456",
-            "partnerAdminSecret": "123456789123456789123"
-        }
-    },
     "player": {
         "bitmovin": {
             "license": "11111111-2222-3333-4444-555555555555",
@@ -215,18 +146,14 @@ Feature Flags:
                 "mux": {
                     "player_name": "bitmovin-{name}",
                     "env_key": "1235aavjadwdw11111d1n"
-                },
-                "resume": {
-                    "enabled": true,
-                    "jwtSecretKey": "{random UUID}"
                 }
             }
         }
     },
     "defaults": {
-        "auth": "jwks",
+        "auth": "jwtsso",
         "player": "bitmovin",
-        "platform": "kaltura"
+        "entitlements": "fusion"
     },
     "entitlements": {
         "defaultEntryEntitlement": [
@@ -242,19 +169,14 @@ Feature Flags:
 }
 ```
 
-## Playback Cloudpay - Tokenized
+## Playback - Tokenized
 ```json
 {
-    "description": "Cloudpay Tokenizer",
+    "description": "Fusion Tokenizer",
     "tenantId": "{Unique-CloudMatrix}",
     "tags": [
         "A Tag"
     ],
-    "auth": {
-        "cloudpay": {
-            "site": "{siteName}-payments.streamamg.com"
-        }
-    },
     "domains": [
         "https://playback-sdk-demo.dev.streamamg.com",
         "https://playback-sdk-demo.qa.streamamg.com",
@@ -271,13 +193,6 @@ Feature Flags:
             }
         }
     },
-    "entitlementsUrl": "https://{CloudMatrixURL}/api/v1/entryentitlements/{entryid}",
-    "platform": {
-        "kaltura": {
-            "partnerId": "123456",
-            "partnerAdminSecret": "123456789123456789123"
-        }
-    },
     "player": {
         "bitmovin": {
             "license": "11111111-2222-3333-4444-555555555555",
@@ -294,46 +209,34 @@ Feature Flags:
         }
     },
     "defaults": {
-        "auth": "cloudpay",
+        "auth": "jwtsso",
         "player": "bitmovin",
-        "platform": "kaltura"
+        "entitlements": "fusion"
     },
     "entitlements": {
         "defaultEntryEntitlement": [
             "{CloudMatrix-Configuration}"
         ]
-    },
+    }
 }
 ```
 
-Note: to apply this to fusion, you can use the exact same `deliveryConfiguration` object in the `Mandatory Fusion Config`
+Note: to apply this to JWKS, use the exact same `deliveryConfiguration` object in the `JWKS Playback Auth - Mandatory` config.
 
 ## Playback - Bitmovin Analytics
 ```json
 {
-    "description": "Cloudpay Bitmovin-Analytics",
+    "description": "Fusion Bitmovin-Analytics",
     "tenantId": "{Unique-CloudMatrix}",
     "tags": [
         "A Tag"
     ],
-    "auth": {
-        "cloudpay": {
-            "site": "{siteName}-payments.streamamg.com"
-        }
-    },
     "domains": [
         "https://playback-sdk-demo.dev.streamamg.com",
         "https://playback-sdk-demo.qa.streamamg.com",
         "https://playback-sdk-demo.staging.streamamg.com",
         "https://playback-sdk-demo.streamamg.com"
     ],
-    "entitlementsUrl": "https://{CloudMatrixURL}/api/v1/entryentitlements/{entryid}",
-    "platform": {
-        "kaltura": {
-            "partnerId": "123456",
-            "partnerAdminSecret": "123456789123456789123"
-        }
-    },
     "player": {
         "bitmovin": {
             "license": "11111111-2222-3333-4444-555555555555",
@@ -349,15 +252,15 @@ Note: to apply this to fusion, you can use the exact same `deliveryConfiguration
         }
     },
     "defaults": {
-        "auth": "cloudpay",
+        "auth": "jwtsso",
         "player": "bitmovin",
-        "platform": "kaltura"
+        "entitlements": "fusion"
     },
     "entitlements": {
         "defaultEntryEntitlement": [
             "{CloudMatrix-Configuration}"
         ]
-    },
+    }
 }
 ```
 Note: you CANNOT have both bitmovin analytics and mux analytics in the same config due to how either is initialised
@@ -366,29 +269,17 @@ Note: you CANNOT have both bitmovin analytics and mux analytics in the same conf
 ## Playback - Adaptive
 ```json
 {
-    "description": "Cloudpay Adaptive",
+    "description": "Fusion Adaptive",
     "tenantId": "{Unique-CloudMatrix}",
     "tags": [
         "A Tag"
     ],
-    "auth": {
-        "cloudpay": {
-            "site": "{siteName}-payments.streamamg.com"
-        }
-    },
     "domains": [
         "https://playback-sdk-demo.dev.streamamg.com",
         "https://playback-sdk-demo.qa.streamamg.com",
         "https://playback-sdk-demo.staging.streamamg.com",
         "https://playback-sdk-demo.streamamg.com"
     ],
-    "entitlementsUrl": "https://{CloudMatrixURL}/api/v1/entryentitlements/{entryid}",
-    "platform": {
-        "kaltura": {
-            "partnerId": "123456",
-            "partnerAdminSecret": "123456789123456789123"
-        }
-    },
     "player": {
         "bitmovin": {
             "license": "11111111-2222-3333-4444-555555555555",
@@ -447,32 +338,27 @@ Note: you CANNOT have both bitmovin analytics and mux analytics in the same conf
         }
     },
     "defaults": {
-        "auth": "cloudpay",
+        "auth": "jwtsso",
         "player": "bitmovin",
-        "platform": "kaltura"
+        "entitlements": "fusion"
     },
     "entitlements": {
         "defaultEntryEntitlement": [
             "{CloudMatrix-Configuration}"
         ]
-    },
+    }
 }
 ```
-Note: to apply this to fusion, you can use the exact same `adaptation` object in the `Mandatory Fusion Config`
+Note: to apply this to JWKS, use the exact same `adaptation` object in the `JWKS Playback Auth - Mandatory` config.
 
 ## Playback - Ads
 ```json
 {
-    "description": "Cloudpay Ads",
+    "description": "Fusion Ads",
     "tenantId": "{Unique-CloudMatrix}",
     "tags": [
         "A Tag"
     ],
-    "auth": {
-        "cloudpay": {
-            "site": "{siteName}-payments.streamamg.com"
-        }
-    },
     "domains": [
         "https://playback-sdk-demo.dev.streamamg.com",
         "https://playback-sdk-demo.qa.streamamg.com",
@@ -487,13 +373,6 @@ Note: to apply this to fusion, you can use the exact same `adaptation` object in
                 "type": "akamai",
                 "windowSeconds": 60
             }
-        }
-    },
-    "entitlementsUrl": "https://{CloudMatrixURL}/api/v1/entryentitlements/{entryid}",
-    "platform": {
-        "kaltura": {
-            "partnerId": "123456",
-            "partnerAdminSecret": "123456789123456789123"
         }
     },
     "player": {
@@ -524,50 +403,38 @@ Note: to apply this to fusion, you can use the exact same `adaptation` object in
         }
     ],
     "defaults": {
-        "auth": "cloudpay",
+        "auth": "jwtsso",
         "player": "bitmovin",
-        "platform": "kaltura"
+        "entitlements": "fusion"
     },
     "entitlements": {
         "defaultEntryEntitlement": [
             "{CloudMatrix-Configuration}"
         ]
-    },
+    }
 }
 ```
-Note: to apply this to fusion, you can use the exact same `globalAdverts` object in the `Mandatory Fusion Config`
+Note: to apply this to JWKS, use the exact same `globalAdverts` object in the `JWKS Playback Auth - Mandatory` config.
 
 
-## Cloudpay Playback - FeatureFlags : GeoRestriction
+## Playback - FeatureFlags : GeoRestriction
 
 ```json
 {
-    "description": "Cloudpay Mandatory",
+    "description": "Fusion GeoRestriction",
     "tenantId": "{Unique-CloudMatrix}",
     "tags": [
         "A Tag"
     ],
-    "auth": {
-        "cloudpay": {
-            "site": "{siteName}-payments.streamamg.com"
-        }
-    },
     "domains": [
         "https://playback-sdk-demo.dev.streamamg.com",
         "https://playback-sdk-demo.qa.streamamg.com",
         "https://playback-sdk-demo.staging.streamamg.com",
         "https://playback-sdk-demo.streamamg.com"
     ],
-    "entitlementsUrl": "https://{CloudMatrixURL}/api/v1/entryentitlements/{entryid}",
     "featureFlags": {
         "geoRestriction": false,
         "geoLocationOverride": false
-    },
-    "platform": {
-        "kaltura": {
-            "partnerId": "123456",
-            "partnerAdminSecret": "123456789123456789123"
-        }
     },
     "player": {
         "bitmovin": {
@@ -585,16 +452,16 @@ Note: to apply this to fusion, you can use the exact same `globalAdverts` object
         }
     },
     "defaults": {
-        "auth": "cloudpay",
+        "auth": "jwtsso",
         "player": "bitmovin",
-        "platform": "kaltura"
+        "entitlements": "fusion"
     },
     "entitlements": {
         "defaultEntryEntitlement": [
             "{CloudMatrix-Configuration}"
         ]
-    },
+    }
 }
 ```
 
-Note: to apply this to fusion, you can use the exact same `featureFlags` object in the `Mandatory Fusion Config`
+Note: to apply this to JWKS, use the exact same `featureFlags` object in the `JWKS Playback Auth - Mandatory` config.

@@ -41,9 +41,8 @@ Your site’s **auth model** (configured by StreamAMG) determines how tokens are
 | Model | Typical use | Notes |
 |-------|-------------|--------|
 | **Fusion** | StreamAMG / platform SSO | Supports HTTP **resume PUT** |
-| **CloudPay** | Subscription / CloudPay stack | Legacy resume (not HTTP PUT in this portal) |
 | **JWKS** | Customer-hosted signing keys | Supports HTTP **resume PUT** |
-| **JWT enrichment** | Claims in your SSO token | See [JWT enrichment](./External-Entitlements-JWT-Enrichment.md) |
+| **Fusion with JWT enrichment** | Fusion login plus entitlement claims in the viewer token | See [JWT enrichment](./External-Entitlements-JWT-Enrichment.md). Supports HTTP **resume PUT** |
 
 API details: [Playback API](../reference/Playback-API.yaml).
 
@@ -57,7 +56,7 @@ Lets signed-in viewers continue from their last position on the same entry (VoD 
 |------|--------------------------|-------------------------|
 | **Fusion** | Yes, when enabled | Yes — [Resume hub](./resume/Resume-Playback-External-Bitmovin.md) |
 | **JWKS** | Yes, when enabled | Yes |
-| **CloudPay** | Yes (legacy store) | **No** — use CloudPay / SDK resume channel |
+| **Fusion with JWT enrichment** | Yes, when enabled | Yes |
 
 **Custom Bitmovin integrators**
 
@@ -154,7 +153,7 @@ New experiences should prefer **API + Bitmovin** unless you are extending an exi
 
 Use with StreamAMG during kickoff:
 
-- [ ] Auth model: Fusion / CloudPay / JWKS / external JWT  
+- [ ] Auth model: Fusion / JWKS / Fusion with JWT enrichment  
 - [ ] Entry id format in URLs (Kaltura id vs UUID)  
 - [ ] Resume required? (if yes: Fusion or JWKS for HTTP PUT)  
 - [ ] Global adverts? Positions and entry scope  

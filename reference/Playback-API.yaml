@@ -316,7 +316,7 @@ paths:
                 Invalid Configured Provider:
                   value:
                     status: 401
-                    message: The authorization provider is not supported. Supported provider - cloudpay
+                    message: The authorization provider is not supported. Supported providers - jwtsso, jwks
                     reason: CONFIGURATION_ERROR
         '403':
           description: Forbidden

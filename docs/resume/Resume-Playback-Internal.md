@@ -31,8 +31,7 @@ External documentation should only state that **resume must be enabled on the cu
 
 | Auth model | GET `playFrom` source | PUT `/…/resume` |
 |------------|------------------------|-----------------|
-| **Fusion** or **JWKS** (`isPlaybackResumeAuthentication`) | **New** Playback resume table (`DDB_PLAYBACK_RESUME_TABLE`), key `{tenantId}-{customerId}-{entryId}` | **Allowed** — writes same table |
-| **CloudPay** (and not JWKS) | **Legacy** CloudPay resume table (`DDB_RESUME_TABLE`), key `customerId#entryId` style | **Not supported** — returns **403**; CloudPay continues to use existing **non–HTTP-PUT** resume path (e.g. WebSocket / legacy SDK flow) |
+| **Fusion**, **Fusion with JWT enrichment**, or **JWKS** (`isPlaybackResumeAuthentication`) | Playback resume table (`DDB_PLAYBACK_RESUME_TABLE`), key `{tenantId}-{customerId}-{entryId}` | **Allowed** — writes same table |
 
 ---
 
@@ -40,8 +39,7 @@ External documentation should only state that **resume must be enabled on the cu
 
 | Table (env-driven) | Used for | Written by PUT? |
 |--------------------|----------|------------------|
-| `DDB_PLAYBACK_RESUME_TABLE` | Fusion/JWKS resume rows | **Yes** (PUT handler only, when allowed) |
-| `DDB_RESUME_TABLE` | CloudPay legacy resume | **No** from new PUT endpoint |
+| `DDB_PLAYBACK_RESUME_TABLE` | Fusion and JWKS resume rows | **Yes** (PUT handler only, when allowed) |
 
 Item shape for the new table (conceptual): composite `id`, `entryId`, `playTime`, `duration`, `isPlaying`, timestamps, etc., as implemented in the Lambda.
 
@@ -50,11 +48,10 @@ Item shape for the new table (conceptual): composite `id`, `entryId`, `playTime`
 ## GET playback sequence (relevant steps)
 
 1. **Authenticate** (`AuthenticationService`).
-2. Load **playback store entity**; **geo** and **entitlements**; **CloudPay session** validation when applicable.
+2. Load **playback store entity**; **geo** and **entitlements**; session validation for the configured auth model.
 3. **`ResumeService.handleResume`**:
    - If no **customer** or resume **disabled** → skip `playFrom`.
-   - If **Fusion/JWKS** → `getPlaybackResumePlayTimeFor` / `buildPlaybackResumeId(tenantId, customerId, computedVideoId)`.
-   - If **CloudPay** → `getResumePlayTimeFor` (legacy table).
+   - If **Fusion** or **JWKS** → `getPlaybackResumePlayTimeFor` / `buildPlaybackResumeId(tenantId, customerId, computedVideoId)`.
 4. **Media processing**, tokenisation, ads — unchanged.
 
 There is **no** requirement to emit a resume-only JWT header on GET for the new HTTP PUT flow.
@@ -89,7 +86,7 @@ This intentionally reuses the **same authn/authz/session** behaviour as GET so A
 ## Embed / SDK notes (internal)
 
 - **Embed** (`playbackembedplayer.js`): resume **PUT** should send the **same user auth token** used for GET, not a separate header-only resume secret.
-- **Playback SDK** may still use **WebSocket** resume for CloudPay; new **HTTP PUT** path is **Fusion/JWKS** only.
+- **HTTP PUT** resume is for **Fusion**, **Fusion with JWT enrichment**, and **JWKS**.
 
 ---
 
@@ -97,7 +94,7 @@ This intentionally reuses the **same authn/authz/session** behaviour as GET so A
 
 | Symptom | Likely cause |
 |---------|----------------|
-| PUT **403** “Fusion and JWKS” | CloudPay-only client hitting new PUT |
+| PUT **403** “Fusion and JWKS” | Configuration is not Fusion or JWKS |
 | PUT **400** entry mismatch | Path `entryId` ≠ `computedVideoId` after GET-style resolution (e.g. wrong id vs Kaltura entry id) |
 | **SigV4 / Authorization** errors at edge | API Gateway method auth or client tool sending AWS Signature on `Authorization` |
 | GET never shows `playFrom` | Resume disabled, user not authenticated, or no row in the applicable table |

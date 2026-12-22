@@ -12,7 +12,7 @@ Confirm with StreamAMG (client delivery / onboarding):
 |------|------------------|
 | **Playback API base URL** | e.g. production `https://api.playback.streamamg.com` — staging/dev host if applicable |
 | **`x-api-key`** | Identifies your Playback client configuration on every request |
-| **Auth model** | **Fusion**, **CloudPay**, **JWKS**, or external JWT — drives entitlements and **which resume mechanism** you use |
+| **Auth model** | **Fusion**, **JWKS**, or **Fusion with JWT enrichment** — drives how viewer tokens and entitlements are checked |
 | **Entry identifiers** | What your CMS sends as `{id}` (Kaltura entry id, CloudMatrix UUID, etc.) — must be **consistent** across GET and resume PUT |
 | **Bitmovin license key** | Required for Bitmovin Player (embed supplies via `data-bitmovin-license-key`) |
 

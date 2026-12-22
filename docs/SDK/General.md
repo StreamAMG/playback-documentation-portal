@@ -139,11 +139,6 @@ function getSessionToken(refreshToken, clientId, clientSecret = null) {
 Playback.initialize('client-api-key', { retrieveSessionToken: () => getSessionToken('your_refresh_token', 'your_client_id', 'your_client_secret') });
 ```
 
-#### CloudPay Integration
-
-To integrate with CloudPay for their video content, clients should call the following to start an SSO session passing over their identifier token:
-[Start SSO Session](https://streamamg.stoplight.io/docs/cloudpay/a0c77a8e1e511-start-a-sso-session).
-
 #### Playing a Video
 
 Next, to play a video in the player identify the video to play and start the player:

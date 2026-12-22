@@ -7,7 +7,7 @@ This gives you complete control over who can watch content — while StreamAMG v
 There are two ways to integrate:
 
 - **Full External Entitlement Management** → You handle *everything* (JWT creation + key management).
-- **Partial External Entitlement Management** → StreamAMG still handles some verification behind the scenes.
+- **Fusion with JWT Enrichment** → Viewers sign in with Fusion, and entitlement claims are included in the Fusion token.
 
 This guide covers the **Full Integration** path.
 
@@ -135,23 +135,23 @@ This tells Playback:
 
 ## FAQs
 
-### 🔸 What’s the difference between Full and Partial Integration?
+### 🔸 What’s the difference between JWKS and Fusion with JWT enrichment?
 
 | Mode | Who manages what | Pros | Considerations |
 |------|------------------|------|----------------|
-| **Full** | You issue tokens & manage keys | Full control, integrate with your own security | Requires more setup & monitoring |
-| **Partial** | StreamAMG still verifies some parts | Easier setup | Less flexibility |
+| **JWKS** | You issue tokens & manage keys | Full control, integrate with your own security | Requires more setup & monitoring |
+| **Fusion with JWT enrichment** | Fusion issues the token and entitlement claims are added to it | Easier setup | Limited to claims within the Fusion JWT |
 
 ---
 
-### 🔸 Can I use both Full and Partial at the same time?
+### 🔸 Can I use both JWKS and Fusion with JWT enrichment at the same time?
 No — they’re separate integration paths. Choose one based on your needs.
 
 ---
 
 ### 🔸 How do I decide which JWT fields to use for entitlements?
-For Full integration, use the required fields listed above.  
-For Partial, configure `jwtClaims` to match the data you include in your SSO tokens.
+For JWKS, use the required fields listed above.  
+For Fusion with JWT enrichment, configure `jwtClaims` to match the data included in the Fusion token.
 
 ---
 
